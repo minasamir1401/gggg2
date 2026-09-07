@@ -52,6 +52,8 @@ export default function Coverflow3DView({ projects }) {
     setCurrentIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
+  const rafRef = useRef(null);
+
   // --- Mouse & Touch Drag Handlers ---
   const handleDragStart = (clientX) => {
     setIsDragging(true);
@@ -63,22 +65,31 @@ export default function Coverflow3DView({ projects }) {
 
   const handleDragMove = (clientX) => {
     if (!isDragging) return;
+    currentDragXRef.current = clientX;
     const diff = clientX - startXRef.current;
     if (Math.abs(diff) > 5) {
       hasMovedRef.current = true;
     }
-    setDragOffset(diff);
-    currentDragXRef.current = clientX;
+    if (!rafRef.current) {
+      rafRef.current = requestAnimationFrame(() => {
+        setDragOffset(diff);
+        rafRef.current = null;
+      });
+    }
   };
 
   const handleDragEnd = () => {
     if (!isDragging) return;
     setIsDragging(false);
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
 
     const diff = currentDragXRef.current - startXRef.current;
-    if (diff < -45) {
+    if (diff < -40) {
       goToNext();
-    } else if (diff > 45) {
+    } else if (diff > 40) {
       goToPrev();
     }
     setDragOffset(0);
@@ -205,19 +216,20 @@ export default function Coverflow3DView({ projects }) {
             if (offset > total / 2) offset -= total;
             if (offset < -total / 2) offset += total;
 
-            const isVisible = Math.abs(offset) <= 2;
-            if (!isVisible) return null;
-
+            const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+            const isTiny = typeof window !== "undefined" && window.innerWidth < 480;
+            const maxVisibleOffset = isTiny ? 1 : 2;
+            const isVisible = Math.abs(offset) <= maxVisibleOffset;
             const isCenter = offset === 0;
 
-            // Coverflow 3D calculations matching user reference screenshot!
-            // Real-time drag dynamic tilt
-            const dragInfluence = isDragging ? dragOffset * 0.15 : 0;
-            const translateX = offset * 330 + dragInfluence;
-            const translateZ = isCenter ? 60 : -Math.abs(offset) * 160;
-            const rotateY = isCenter ? (dragOffset * -0.04) : offset < 0 ? 38 : -38;
-            const scale = isCenter ? 1.05 : 0.84;
-            const opacity = isCenter ? 1 : Math.max(0.4, 0.9 - Math.abs(offset) * 0.35);
+            // Responsive offset step: cards fit inside mobile viewport without horizontal overflow
+            const stepX = isTiny ? 140 : isMobile ? 190 : 310;
+            const dragInfluence = isDragging ? dragOffset * 0.12 : 0;
+            const translateX = offset * stepX + dragInfluence;
+            const translateZ = isCenter ? 50 : -Math.abs(offset) * 140;
+            const rotateY = isCenter ? (dragOffset * -0.03) : offset < 0 ? 32 : -32;
+            const scale = isCenter ? 1.02 : 0.84;
+            const opacity = !isVisible ? 0 : isCenter ? 1 : Math.max(0.25, 0.85 - Math.abs(offset) * 0.3);
             const zIndex = 20 - Math.abs(offset);
 
             return (
@@ -228,15 +240,18 @@ export default function Coverflow3DView({ projects }) {
                   x: translateX,
                   z: translateZ,
                   rotateY: rotateY,
-                  scale: scale,
+                  scale: isVisible ? scale : 0.6,
                   opacity: opacity,
                 }}
                 transition={{
-                  type: "spring",
-                  stiffness: isDragging ? 400 : 250,
-                  damping: 25,
+                  duration: isDragging ? 0 : 0.35,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-                style={{ zIndex }}
+                style={{
+                  zIndex,
+                  visibility: isVisible ? "visible" : "hidden",
+                  pointerEvents: isCenter ? "auto" : isVisible ? "auto" : "none",
+                }}
                 onClick={() => {
                   if (hasMovedRef.current) return;
                   if (!isCenter) setCurrentIndex(idx);

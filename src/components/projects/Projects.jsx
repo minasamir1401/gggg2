@@ -1,9 +1,9 @@
-import React, { useState, useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import "./projects.css";
 import Coverflow3DView from "./Coverflow3DView";
 import Showcase3DView from "./Showcase3DView";
 import TimelineView from "./TimelineView";
-import "./projects.css";
 import redGateImg from "../../assets/Screenshot 2026-04-05 103315.jpg";
 import codexImg from "../../assets/Screenshot 2026-04-05 104420.jpg";
 import zahabakImg from "../../assets/Screenshot 2026-04-05 103950.jpg";
@@ -155,51 +155,143 @@ const portfolioData = [
 
 const categories = ["All", "Featured", "Full Stack", "Frontend"];
 
-const viewModes = [
-  { id: "coverflow", label: "3D Cards", sub: "Swipe Deck", icon: "🎴" },
-  { id: "showcase3d", label: "3D Wheel", sub: "Rotating View", icon: "🎡" },
-  { id: "timeline", label: "Timeline", sub: "Chronological", icon: "⚡" },
-  { id: "grid", label: "Grid View", sub: "All Projects", icon: "🔲" },
-];
 
-function TiltCard({ children, className = "" }) {
-  const ref = useRef(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [5, -5]), { stiffness: 200, damping: 20 });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-5, 5]), { stiffness: 200, damping: 20 });
-
-  function handleMouseMove(e) {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    x.set(px);
-    y.set(py);
-  }
-
-  function handleMouseLeave() {
-    x.set(0);
-    y.set(0);
-  }
-
+function ProjectCard({ project }) {
   return (
-    <motion.div
-      ref={ref}
-      className={className}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      {children}
-    </motion.div>
+    <article className={`project-card ${project.featured ? "featured" : ""}`}>
+      {/* Featured Badge */}
+      {project.featured && (
+        <div className="featured-badge">
+          <span className="featured-star">★</span>
+          <span>Featured</span>
+        </div>
+      )}
+
+      {/* Image Area */}
+      <div className="project-image-area">
+        <div className="project-image-wrapper">
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+          />
+        </div>
+
+        {/* Quick Actions Overlay (Desktop) */}
+        <div className="project-overlay">
+          <div className="project-overlay-content">
+            <div className="project-overlay-links">
+              {project.github && project.github !== "#" && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="overlay-link"
+                  title="View Source Code"
+                >
+                  <GithubIcon />
+                  <span>Code</span>
+                </a>
+              )}
+              {project.demo && project.demo !== "#" && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="overlay-link overlay-link-primary"
+                  title="Live Demo"
+                >
+                  <LinkIcon />
+                  <span>Live</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Category Tag */}
+        <div className="project-category-tag">
+          {project.category}
+        </div>
+      </div>
+
+      {/* Content Area */}
+      <div className="project-content">
+        <h3 className="project-title">{project.title}</h3>
+        <p className="project-brief">{project.brief}</p>
+
+        {/* Tech Stack */}
+        <div className="project-tech">
+          {project.tech.map((t, i) => (
+            <span key={i} className="tech-tag">
+              {t}
+            </span>
+          ))}
+        </div>
+
+        {/* Footer Actions */}
+        <div className="project-footer">
+          {project.demo && project.demo !== "#" && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer"
+              className="project-btn project-btn-primary"
+            >
+              <span>View Project</span>
+              <ArrowRightIcon />
+            </a>
+          )}
+          {project.github && project.github !== "#" && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="project-btn project-btn-secondary"
+            >
+              <GithubIcon />
+              <span>Source</span>
+            </a>
+          )}
+        </div>
+      </div>
+
+      {/* Hover glow highlight */}
+      <div className="project-glow" />
+    </article>
   );
 }
+
+const viewModes = [
+  {
+    id: "coverflow",
+    label: "العرض الأساسي (Coverflow 3D)",
+    sub: "Horizontal 3D Deck",
+    icon: "🎴",
+  },
+  {
+    id: "showcase3d",
+    label: "العرض الأسطواني (Cylinder 3D)",
+    sub: "Vertical 3D Wheel",
+    icon: "🎡",
+  },
+  {
+    id: "timeline",
+    label: "عرض المسار (اللاين)",
+    sub: "Linear Timeline",
+    icon: "⚡",
+  },
+  {
+    id: "grid",
+    label: "العرض الكلاسيكي",
+    sub: "Classic Grid",
+    icon: "🔲",
+  },
+];
 
 function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [viewMode, setViewMode] = useState("coverflow");
-  const [hoveredCard, setHoveredCard] = useState(null);
 
   const filteredProjects = activeFilter === "All"
     ? portfolioData
@@ -217,10 +309,10 @@ function Projects() {
         {/* Section Header */}
         <motion.div
           className="projects-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.34, 1.56, 0.64, 1] }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
         >
           <div className="projects-label">
             <span className="projects-label-dot" />
@@ -230,7 +322,7 @@ function Projects() {
             Featured <span className="gradient-text">Masterpieces</span>
           </h2>
           <p className="projects-subtitle">
-            A curated collection of my best work — explore via 3 interactive perspectives: Planetary Orbit, Linear Timeline, or Classic Grid.
+            A curated showcase of modern web applications, AI integrations, and full-stack solutions — explore via 4 interactive view modes.
           </p>
 
           {/* View Mode Switcher Toolbar */}
@@ -266,7 +358,7 @@ function Projects() {
         {/* Category Filter Tabs */}
         <motion.div
           className="projects-filter"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
@@ -290,11 +382,11 @@ function Projects() {
           <AnimatePresence mode="wait">
             {viewMode === "coverflow" && (
               <motion.div
-                key="coverflow-view"
-                initial={{ opacity: 0, scale: 0.96 }}
+                key={`coverflow-${activeFilter}`}
+                initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
               >
                 <Coverflow3DView projects={filteredProjects} />
               </motion.div>
@@ -302,11 +394,11 @@ function Projects() {
 
             {viewMode === "showcase3d" && (
               <motion.div
-                key="showcase3d-view"
-                initial={{ opacity: 0, scale: 0.96 }}
+                key={`showcase3d-${activeFilter}`}
+                initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
               >
                 <Showcase3DView projects={filteredProjects} />
               </motion.div>
@@ -314,11 +406,11 @@ function Projects() {
 
             {viewMode === "timeline" && (
               <motion.div
-                key="timeline-view"
-                initial={{ opacity: 0, y: 35 }}
+                key={`timeline-${activeFilter}`}
+                initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -35 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
               >
                 <TimelineView projects={filteredProjects} />
               </motion.div>
@@ -326,144 +418,16 @@ function Projects() {
 
             {viewMode === "grid" && (
               <motion.div
-                key="grid-view"
-                layout
+                key={`grid-${activeFilter}`}
                 className="projects-grid"
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -30 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
               >
-                <AnimatePresence mode="popLayout">
-                  {filteredProjects.map((project, index) => (
-                    <motion.div
-                      key={project.id}
-                      layout
-                      initial={{ opacity: 0, scale: 0.85, y: 40 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.85, y: 20 }}
-                      transition={{
-                        duration: 0.5,
-                        delay: index * 0.06,
-                        ease: [0.34, 1.56, 0.64, 1]
-                      }}
-                    >
-                      <TiltCard className="project-card-wrapper">
-                        <article
-                          className={`project-card ${project.featured ? "featured" : ""}`}
-                          onMouseEnter={() => setHoveredCard(project.id)}
-                          onMouseLeave={() => setHoveredCard(null)}
-                        >
-                          {/* Featured Badge */}
-                          {project.featured && (
-                            <div className="featured-badge">
-                              <span className="featured-star">★</span>
-                              <span>Featured</span>
-                            </div>
-                          )}
-
-                          {/* Image Area */}
-                          <div className="project-image-area">
-                            <div className="project-image-wrapper">
-                              <img
-                                src={project.image}
-                                alt={project.title}
-                                loading="lazy"
-                                className={hoveredCard === project.id ? "zoomed" : ""}
-                              />
-                            </div>
-
-                            {/* Overlay */}
-                            <div className="project-overlay">
-                              <div className="project-overlay-content">
-                                <motion.div
-                                  className="project-overlay-links"
-                                  initial={{ y: 20, opacity: 0 }}
-                                  animate={hoveredCard === project.id ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
-                                  transition={{ duration: 0.35, ease: "easeOut" }}
-                                >
-                                  {project.github && project.github !== "#" && (
-                                    <a
-                                      href={project.github}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                      className="overlay-link"
-                                      title="View Source Code"
-                                    >
-                                      <GithubIcon />
-                                      <span>Code</span>
-                                    </a>
-                                  )}
-                                  {project.demo && project.demo !== "#" && (
-                                    <a
-                                      href={project.demo}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                      className="overlay-link overlay-link-primary"
-                                      title="Live Demo"
-                                    >
-                                      <LinkIcon />
-                                      <span>Live</span>
-                                    </a>
-                                  )}
-                                </motion.div>
-                              </div>
-                            </div>
-
-                            {/* Category Tag */}
-                            <div className="project-category-tag">
-                              {project.category}
-                            </div>
-                          </div>
-
-                          {/* Content Area */}
-                          <div className="project-content">
-                            <h3 className="project-title">{project.title}</h3>
-                            <p className="project-brief">{project.brief}</p>
-
-                            {/* Tech Stack */}
-                            <div className="project-tech">
-                              {project.tech.map((t, i) => (
-                                <span key={i} className="tech-tag">
-                                  {t}
-                                </span>
-                              ))}
-                            </div>
-
-                            {/* Footer Actions */}
-                            <div className="project-footer">
-                              {project.demo && project.demo !== "#" && (
-                                <a
-                                  href={project.demo}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="project-btn project-btn-primary"
-                                >
-                                  <span>View Project</span>
-                                  <ArrowRightIcon />
-                                </a>
-                              )}
-                              {project.github && project.github !== "#" && (
-                                <a
-                                  href={project.github}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="project-btn project-btn-secondary"
-                                >
-                                  <GithubIcon />
-                                  <span>Source</span>
-                                </a>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Hover glow effect */}
-                          <div className={`project-glow ${hoveredCard === project.id ? "active" : ""}`} />
-                        </article>
-                      </TiltCard>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
+                {filteredProjects.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
               </motion.div>
             )}
           </AnimatePresence>
@@ -472,10 +436,10 @@ function Projects() {
         {/* Stats Bar */}
         <motion.div
           className="projects-stats"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
         >
           <div className="stat-item">
             <span className="stat-number">{portfolioData.length}</span>

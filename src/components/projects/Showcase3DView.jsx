@@ -58,6 +58,8 @@ export default function Showcase3DView({ projects }) {
   const startYRef = useRef(0);
   const currentYRef = useRef(0);
 
+  const rafRef = useRef(null);
+
   // --- Mouse & Touch Drag Handlers ---
   const handleDragStart = (clientY) => {
     setIsDragging(true);
@@ -68,19 +70,28 @@ export default function Showcase3DView({ projects }) {
 
   const handleDragMove = (clientY) => {
     if (!isDragging) return;
-    const diff = clientY - startYRef.current;
-    setDragOffsetY(diff);
     currentYRef.current = clientY;
+    const diff = clientY - startYRef.current;
+    if (!rafRef.current) {
+      rafRef.current = requestAnimationFrame(() => {
+        setDragOffsetY(diff);
+        rafRef.current = null;
+      });
+    }
   };
 
   const handleDragEnd = () => {
     if (!isDragging) return;
     setIsDragging(false);
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
 
     const diff = currentYRef.current - startYRef.current;
-    if (diff < -35) {
+    if (diff < -30) {
       goToNext();
-    } else if (diff > 35) {
+    } else if (diff > 30) {
       goToPrev();
     }
     setDragOffsetY(0);
@@ -259,19 +270,18 @@ export default function Showcase3DView({ projects }) {
                 if (offset > total / 2) offset -= total;
                 if (offset < -total / 2) offset += total;
 
-                // Only render cards within +/- 2 distance for maximum performance and focus
+                const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
                 const isVisible = Math.abs(offset) <= 2;
-                if (!isVisible) return null;
-
                 const isActive = offset === 0;
 
                 // 3D Transform calculations based on cylinder physics
-                const dragInfluence = isDragging ? dragOffsetY * 0.22 : 0;
-                const translateY = offset * 135 + dragInfluence;
-                const rotateX = -offset * 20 + (isDragging ? dragOffsetY * -0.05 : 0);
-                const translateZ = isActive ? 50 : -Math.abs(offset) * 70;
-                const scale = isActive ? 1.05 : 1 - Math.abs(offset) * 0.12;
-                const opacity = isActive ? 1 : Math.max(0.35, 1 - Math.abs(offset) * 0.35);
+                const stepY = isMobile ? 100 : 130;
+                const dragInfluence = isDragging ? dragOffsetY * 0.18 : 0;
+                const translateY = offset * stepY + dragInfluence;
+                const rotateX = -offset * (isMobile ? 16 : 20) + (isDragging ? dragOffsetY * -0.04 : 0);
+                const translateZ = isActive ? 45 : -Math.abs(offset) * 65;
+                const scale = isActive ? 1.03 : 1 - Math.abs(offset) * 0.1;
+                const opacity = !isVisible ? 0 : isActive ? 1 : Math.max(0.25, 0.9 - Math.abs(offset) * 0.35);
                 const zIndex = 10 - Math.abs(offset);
 
                 return (
@@ -282,15 +292,18 @@ export default function Showcase3DView({ projects }) {
                       y: translateY,
                       rotateX: rotateX,
                       z: translateZ,
-                      scale: scale,
+                      scale: isVisible ? scale : 0.6,
                       opacity: opacity,
                     }}
                     transition={{
-                      type: "spring",
-                      stiffness: isDragging ? 400 : 280,
-                      damping: 26,
+                      duration: isDragging ? 0 : 0.35,
+                      ease: [0.22, 1, 0.36, 1],
                     }}
-                    style={{ zIndex }}
+                    style={{
+                      zIndex,
+                      visibility: isVisible ? "visible" : "hidden",
+                      pointerEvents: isActive ? "auto" : isVisible ? "auto" : "none",
+                    }}
                     onClick={() => {
                       if (!isActive) setActiveIndex(idx);
                     }}

@@ -2378,13 +2378,23 @@
 
 @media (max-width: 768px) {
   .projects {
-    padding: 4rem 0;
+    padding: 3.5rem 0;
+  }
+
+  .view-mode-selector {
+    width: 100%;
+    margin-top: 1.2rem;
+    padding: 0 0.5rem;
+    justify-content: center;
   }
 
   .view-mode-pills {
     width: 100%;
+    max-width: 500px;
     justify-content: center;
-    gap: 0.3rem;
+    gap: 0.35rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 9999px;
   }
 
   .view-mode-btn {
@@ -2397,30 +2407,109 @@
   }
 
   .mode-label {
-    font-size: 0.75rem;
+    font-size: 0.76rem;
+  }
+
+  /* 3D Coverflow on mobile */
+  .coverflow-wrapper {
+    min-height: auto;
+    padding: 1.5rem 0.6rem 2rem;
+    border-radius: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .coverflow-ambient-glow {
+    width: 280px;
+    height: 200px;
+  }
+
+  .coverflow-header-row {
+    margin-bottom: 1.2rem;
+    padding: 0.4rem 0.85rem;
+  }
+
+  .coverflow-counter .current-num {
+    font-size: 1.1rem;
+  }
+
+  .coverflow-stage {
+    height: 440px;
+    perspective: 700px;
+  }
+
+  .coverflow-track {
+    width: 100%;
+    max-width: 320px;
+    height: 390px;
+  }
+
+  .coverflow-nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .prev-btn { left: 0.25rem; }
+  .next-btn { right: 0.25rem; }
+
+  .coverflow-card {
+    border-radius: 1.2rem;
+  }
+
+  .coverflow-card-image-area {
+    height: 180px;
+  }
+
+  .coverflow-card-content {
+    padding: 1rem;
+    gap: 0.6rem;
+  }
+
+  .coverflow-card-title {
+    font-size: 1.05rem;
+  }
+
+  .coverflow-card-desc {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .coverflow-tech-pill {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .coverflow-btn {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.78rem;
   }
 
   /* 3D Showcase on mobile */
   .showcase3d-wrapper {
-    padding: 2rem 1.2rem;
+    padding: 1.8rem 1rem;
     min-height: auto;
+    border-radius: 1.5rem;
   }
 
   .showcase3d-title {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
   }
 
   .showcase3d-brief {
-    font-size: 0.95rem;
-    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    margin-bottom: 1.2rem;
   }
 
   .showcase3d-cylinder-col {
-    height: 380px;
+    height: 340px;
   }
 
   .cylinder-scene {
-    width: 320px;
+    width: 100%;
+    max-width: 310px;
     height: 200px;
   }
 
@@ -2512,12 +2601,15 @@
   }
 
   .projects-filter {
-    border-radius: 1rem;
-    padding: 0.3rem;
+    border-radius: 9999px;
+    padding: 0.3rem 0.5rem;
+    gap: 0.35rem;
+    max-width: 100%;
+    justify-content: center;
   }
 
   .filter-btn {
-    padding: 0.45rem 0.9rem;
+    padding: 0.45rem 0.85rem;
     font-size: 0.8rem;
   }
 
@@ -2534,54 +2626,118 @@
     font-size: 1.4rem;
   }
 
+  /* On touch & mobile, keep screenshot clean - actions are conveniently in footer */
   .project-overlay {
-    opacity: 1;
-    background: linear-gradient(
-      to top,
-      rgba(10, 10, 15, 0.8) 0%,
-      rgba(10, 10, 15, 0.3) 50%,
-      transparent 100%
-    );
-  }
-
-  .project-overlay-links {
-    opacity: 1;
-    transform: translateY(0);
+    display: none;
   }
 }
 
 @media (max-width: 480px) {
-  .cylinder-scene {
-    width: 280px;
-    height: 180px;
+  .projects-header {
+    margin-bottom: 2rem;
   }
 
-  .showcase3d-actions-row {
-    flex-direction: column;
+  .view-mode-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
     width: 100%;
-    gap: 0.6rem;
+    max-width: 360px;
+    border-radius: 1.25rem;
+    padding: 0.35rem;
   }
 
-  .showcase3d-btn {
+  .view-mode-btn {
     width: 100%;
     justify-content: center;
+    padding: 0.55rem 0.4rem;
+    border-radius: 0.85rem;
+    font-size: 0.72rem;
+    gap: 0.35rem;
+  }
+
+  .mode-icon {
+    font-size: 1.05rem;
+  }
+
+  .active-mode-indicator {
+    border-radius: 0.85rem;
+  }
+
+  .projects-title {
+    font-size: 1.85rem;
+  }
+
+  .projects-subtitle {
+    font-size: 0.9rem;
+    padding: 0 0.5rem;
   }
 
   .projects-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .projects-filter {
+    border-radius: 1.25rem;
+    width: 100%;
+    gap: 0.3rem;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.75rem;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .project-card {
+    border-radius: 1.2rem;
+  }
+
+  .project-image-area {
+    aspect-ratio: 16/9.5;
   }
 
   .project-content {
-    padding: 1.2rem;
+    padding: 1.15rem;
+    gap: 0.75rem;
   }
 
   .project-title {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
+  }
+
+  .project-brief {
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .project-tech {
+    gap: 0.35rem;
+  }
+
+  .tech-tag {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
   }
 
   .project-footer {
-    flex-direction: column;
+    display: flex;
+    flex-direction: row;
     gap: 0.5rem;
+  }
+
+  .project-btn {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .project-footer {
+    flex-direction: column;
   }
 
   .project-btn {
