@@ -222,15 +222,16 @@ export default function Coverflow3DView({ projects }) {
             const isVisible = Math.abs(offset) <= maxVisibleOffset;
             const isCenter = offset === 0;
 
-            // Responsive offset step: cards fit inside mobile viewport without horizontal overflow
+            // Clamp visual offset to [-2.5, 2.5] so off-screen cards never fly across center
+            const visualOffset = Math.max(-2.5, Math.min(2.5, offset));
             const stepX = isTiny ? 140 : isMobile ? 190 : 310;
             const dragInfluence = isDragging ? dragOffset * 0.12 : 0;
-            const translateX = offset * stepX + dragInfluence;
-            const translateZ = isCenter ? 50 : -Math.abs(offset) * 140;
-            const rotateY = isCenter ? (dragOffset * -0.03) : offset < 0 ? 32 : -32;
+            const translateX = visualOffset * stepX + dragInfluence;
+            const translateZ = isCenter ? 50 : -Math.abs(visualOffset) * 140;
+            const rotateY = isCenter ? (dragOffset * -0.03) : visualOffset < 0 ? 32 : -32;
             const scale = isCenter ? 1.02 : 0.84;
-            const opacity = !isVisible ? 0 : isCenter ? 1 : Math.max(0.25, 0.85 - Math.abs(offset) * 0.3);
-            const zIndex = 20 - Math.abs(offset);
+            const opacity = !isVisible ? 0 : isCenter ? 1 : Math.max(0.25, 0.85 - Math.abs(visualOffset) * 0.3);
+            const zIndex = 20 - Math.abs(visualOffset);
 
             return (
               <motion.div
@@ -244,12 +245,12 @@ export default function Coverflow3DView({ projects }) {
                   opacity: opacity,
                 }}
                 transition={{
-                  duration: isDragging ? 0 : 0.35,
+                  duration: isDragging ? 0 : isVisible ? 0.32 : 0,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 style={{
                   zIndex,
-                  visibility: isVisible ? "visible" : "hidden",
+                  display: isVisible ? "block" : "none",
                   pointerEvents: isCenter ? "auto" : isVisible ? "auto" : "none",
                 }}
                 onClick={() => {

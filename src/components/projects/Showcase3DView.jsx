@@ -147,10 +147,10 @@ export default function Showcase3DView({ projects }) {
             <motion.div
               key={currentProject.id}
               className="showcase3d-info-card"
-              initial={{ opacity: 0, x: -30, filter: "blur(4px)" }}
-              animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, x: 20, filter: "blur(4px)" }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
             >
               {/* Category & Status Bar */}
               <div className="showcase3d-meta-row">
@@ -245,7 +245,7 @@ export default function Showcase3DView({ projects }) {
               ))}
             </div>
 
-            <span className="stepper-hint">اسحب بالماوس للتدوير (Drag with mouse to rotate)</span>
+            <span className="stepper-hint">Drag or scroll to rotate</span>
           </div>
         </div>
 
@@ -274,15 +274,16 @@ export default function Showcase3DView({ projects }) {
                 const isVisible = Math.abs(offset) <= 2;
                 const isActive = offset === 0;
 
-                // 3D Transform calculations based on cylinder physics
-                const stepY = isMobile ? 100 : 130;
+                // Clamp visual offset to [-2.5, 2.5] so off-screen cards never fly across center
+                const visualOffset = Math.max(-2.5, Math.min(2.5, offset));
+                const stepY = isMobile ? 95 : 125;
                 const dragInfluence = isDragging ? dragOffsetY * 0.18 : 0;
-                const translateY = offset * stepY + dragInfluence;
-                const rotateX = -offset * (isMobile ? 16 : 20) + (isDragging ? dragOffsetY * -0.04 : 0);
-                const translateZ = isActive ? 45 : -Math.abs(offset) * 65;
-                const scale = isActive ? 1.03 : 1 - Math.abs(offset) * 0.1;
-                const opacity = !isVisible ? 0 : isActive ? 1 : Math.max(0.25, 0.9 - Math.abs(offset) * 0.35);
-                const zIndex = 10 - Math.abs(offset);
+                const translateY = visualOffset * stepY + dragInfluence;
+                const rotateX = -visualOffset * (isMobile ? 15 : 19) + (isDragging ? dragOffsetY * -0.04 : 0);
+                const translateZ = isActive ? 45 : -Math.abs(visualOffset) * 65;
+                const scale = isActive ? 1.03 : 1 - Math.abs(visualOffset) * 0.1;
+                const opacity = !isVisible ? 0 : isActive ? 1 : Math.max(0.25, 0.9 - Math.abs(visualOffset) * 0.35);
+                const zIndex = 10 - Math.abs(visualOffset);
 
                 return (
                   <motion.div
@@ -296,12 +297,12 @@ export default function Showcase3DView({ projects }) {
                       opacity: opacity,
                     }}
                     transition={{
-                      duration: isDragging ? 0 : 0.35,
+                      duration: isDragging ? 0 : isVisible ? 0.32 : 0,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     style={{
                       zIndex,
-                      visibility: isVisible ? "visible" : "hidden",
+                      display: isVisible ? "block" : "none",
                       pointerEvents: isActive ? "auto" : isVisible ? "auto" : "none",
                     }}
                     onClick={() => {

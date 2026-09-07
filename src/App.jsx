@@ -8,7 +8,10 @@ const About = React.lazy(() => import('./components/about/About'));
 const Skills = React.lazy(() => import('./components/skills/Skills'));
 const Services = React.lazy(() => import('./components/services/Services'));
 const Projects = React.lazy(() => import('./components/projects/Projects'));
+const Process = React.lazy(() => import('./components/process/Process'));
+const Testimonials = React.lazy(() => import('./components/testimonials/Testimonials'));
 const Milestones = React.lazy(() => import('./components/milestones/Milestones'));
+const FAQ = React.lazy(() => import('./components/faq/FAQ'));
 const Context = React.lazy(() => import('./components/context/Context'));
 const Footer = React.lazy(() => import('./components/footer/Footer'));
 
@@ -24,7 +27,10 @@ function App() {
         <Skills />
         <Services />
         <Projects />
+        <Process />
+        <Testimonials />
         <Milestones />
+        <FAQ />
         <Context />
         <Footer />
       </Suspense>

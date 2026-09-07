@@ -29,6 +29,39 @@ const ArrowRightIcon = () => (
   </svg>
 );
 
+const CoverflowIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+    <path d="m22 12.5-8.58 3.91a2 2 0 0 1-1.66 0L2 12.5"/>
+    <path d="m22 17.5-8.58 3.91a2 2 0 0 1-1.66 0L2 17.5"/>
+  </svg>
+);
+
+const CylinderIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <ellipse cx="12" cy="5" rx="9" ry="3"/>
+    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+    <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+  </svg>
+);
+
+const TimelineIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="6" cy="6" r="3"/>
+    <circle cx="18" cy="18" r="3"/>
+    <path d="M6 9v3a3 3 0 0 0 3 3h6"/>
+  </svg>
+);
+
+const GridIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+  </svg>
+);
+
 const portfolioData = [
   {
     id: 11,
@@ -265,27 +298,23 @@ function ProjectCard({ project }) {
 const viewModes = [
   {
     id: "coverflow",
-    label: "العرض الأساسي (Coverflow 3D)",
-    sub: "Horizontal 3D Deck",
-    icon: "🎴",
+    label: "3D Coverflow",
+    icon: <CoverflowIcon />,
   },
   {
     id: "showcase3d",
-    label: "العرض الأسطواني (Cylinder 3D)",
-    sub: "Vertical 3D Wheel",
-    icon: "🎡",
+    label: "3D Cylinder",
+    icon: <CylinderIcon />,
   },
   {
     id: "timeline",
-    label: "عرض المسار (اللاين)",
-    sub: "Linear Timeline",
-    icon: "⚡",
+    label: "Timeline",
+    icon: <TimelineIcon />,
   },
   {
     id: "grid",
-    label: "العرض الكلاسيكي",
-    sub: "Classic Grid",
-    icon: "🔲",
+    label: "Classic Grid",
+    icon: <GridIcon />,
   },
 ];
 
@@ -337,10 +366,7 @@ function Projects() {
                     onClick={() => setViewMode(mode.id)}
                   >
                     <span className="mode-icon">{mode.icon}</span>
-                    <span className="mode-text-group">
-                      <span className="mode-label">{mode.label}</span>
-                      <span className="mode-sub">{mode.sub}</span>
-                    </span>
+                    <span className="mode-label">{mode.label}</span>
                     {isActive && (
                       <motion.div
                         layoutId="activeViewModeIndicator"
