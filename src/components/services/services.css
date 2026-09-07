@@ -1,57 +1,197 @@
-.top_section{
-    margin-top: 50px;
+/* ============================================================
+   SERVICES SECTION — 3D Glass Service Pods v4.0
+   ============================================================ */
+
+.services-section {
+  padding: 6rem 0;
+  position: relative;
+  z-index: 2;
 }
 
-.services_container{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
+.services-container {
+  position: relative;
 }
 
-.services_container .card{
-    width: 31%;
-    padding: 50px 40px;
-    background: var(--color-bg-variant);
-    border-radius: 1rem;
-    transition: var(--transition);
-    border: 1px solid transparent;
+/* Grid of Pods */
+.services-pods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+  perspective: 1200px;
 }
 
-.services_container .card:hover{
-    background: transparent;
-    border-color:var(--color-primary);
+/* Base Service Pod */
+.service-pod {
+  background: var(--bg-card);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--border);
+  border-radius: 1.75rem;
+  padding: 2.4rem 2rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 480px;
+  transform-style: preserve-3d;
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.services_container .icon{
-    font-size: clamp(25px, 6vw, 70px);
-    margin-bottom: 20px;
-    color: var(--color-primary);
+.service-pod:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.7), 0 0 35px rgba(139, 92, 246, 0.2);
 }
 
-.services_container h3{
-    margin-bottom: 20px;
+.service-pod--cyan:hover {
+  border-color: var(--border-cyan-hover);
+  box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.7), 0 0 35px rgba(6, 182, 212, 0.2);
 }
 
-.services_container p{
-    font-size: 14px;
+.service-pod--pink:hover {
+  border-color: rgba(236, 72, 153, 0.45);
+  box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.7), 0 0 35px rgba(236, 72, 153, 0.2);
 }
 
-@media (max-width: 992px) {
-  .services_container .card{
-    width: 45%;
+/* Watermark Numeral */
+.service-watermark {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 6.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.025);
+  pointer-events: none;
+  user-select: none;
+  transition: color 0.4s ease;
+}
+
+.service-pod:hover .service-watermark {
+  color: rgba(255, 255, 255, 0.05);
+}
+
+/* Pod Top Header */
+.service-pod-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.8rem;
+}
+
+.service-icon-halo {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  transition: var(--transition-fast);
+}
+
+.service-pod:hover .service-icon-halo {
+  background: rgba(139, 92, 246, 0.15);
+  border-color: var(--border-hover);
+  transform: scale(1.08);
+}
+
+.service-badge-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-400);
+  padding: 0.3rem 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+}
+
+/* Pod Body */
+.service-pod-body {
+  margin-bottom: 1.6rem;
+}
+
+.service-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-100);
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+
+.service-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-300);
+}
+
+/* Feature List */
+.service-features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.service-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.86rem;
+  color: var(--text-200);
+  line-height: 1.5;
+}
+
+.feature-check-icon {
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Footer Link */
+.service-pod-footer {
+  padding-top: 1rem;
+}
+
+.service-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-300);
+  transition: var(--transition-fast);
+}
+
+.link-arrow {
+  transition: transform 0.2s ease;
+}
+
+.service-action-link:hover {
+  color: #ffffff;
+}
+
+.service-action-link:hover .link-arrow {
+  transform: translateX(4px);
+  color: var(--secondary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .services-pods-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin: 0 auto;
   }
-}
-
-@media (max-width: 768px) {
-  .services_container .card{
-    width: 48%;
-  }
-}
-
-@media (max-width: 480px) {
-  .services_container .card{
-    width: 100%;
+  .service-pod {
+    min-height: auto;
   }
 }

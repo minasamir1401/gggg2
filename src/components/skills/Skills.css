@@ -1,88 +1,200 @@
-.container_skills {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  align-items: stretch;
+/* ============================================================
+   SKILLS SECTION — Cybernetic Command Modules v4.0
+   ============================================================ */
+
+.skills-section {
+  padding: 6rem 0;
+  position: relative;
+  z-index: 2;
 }
 
-.container_skills .card_skills {
+.skills-container {
+  position: relative;
+}
+
+/* ── Grid of Modules ── */
+.skills-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+}
+
+/* Base Panel */
+.skill-module-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--border);
+  border-radius: 1.75rem;
+  padding: 2rem 2.2rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition-smooth);
+}
+
+.skill-module-panel:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 35px rgba(139, 92, 246, 0.15);
+}
+
+/* Panel Header */
+.panel-top-bar {
   display: flex;
   align-items: center;
-  gap: 1.2rem;
-  background: var(--color-primary-variant);
-  border: 1px solid transparent;
-  border-radius: 1rem;
-  padding: 1.5rem;
-  transition: var(--transition);
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.container_skills .card_skills:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-primary);
-  background: transparent;
+.panel-tag-group {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
 }
 
-.container_skills .card_skills .icon {
-  width: 60px;
-  height: 60px;
-  padding: 10px;
-  border-radius: 0.8rem;
-  background: var(--color-bg-variant);
+.panel-icon {
+  font-size: 1.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
 }
 
-.container_skills .card_skills .icon img {
+.panel-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-100);
+}
+
+.panel-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--text-400);
+  letter-spacing: 0.08em;
+  display: block;
+}
+
+.panel-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+}
+
+.status-light {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-300);
+  letter-spacing: 0.05em;
+}
+
+/* ── Skills List ── */
+.module-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.module-skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.skill-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.skill-name-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.skill-brand-icon {
+  font-size: 1.25rem;
+  display: flex;
+}
+
+.skill-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-100);
+  display: block;
+}
+
+.skill-focus-tag {
+  font-size: 0.75rem;
+  color: var(--text-400);
+  font-family: "JetBrains Mono", monospace;
+  display: block;
+}
+
+.skill-pct-badge {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Progress Track */
+.skill-track {
   width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.skill-fill {
   height: 100%;
-  object-fit: contain;
+  border-radius: 999px;
+  position: relative;
 }
 
-.container_skills .card_skills h4 {
-  font-size: 1.1rem;
-  margin-bottom: 0.3rem;
-  color: var(--color-white);
+/* Panel Bottom Glow */
+.panel-bottom-glow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  pointer-events: none;
 }
 
-.container_skills .card_skills p {
-  font-size: 0.85rem;
-  color: var(--color-light);
-}
-
-.top_section {
-  margin-bottom: 3rem;
-}
-
-/* Tablet Landscape */
-@media screen and (max-width: 1024px) {
-  .container_skills {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-
-  .container_skills .card_skills {
-    padding: 1.2rem;
-  }
-}
-
-/* Tablet Portrait */
-@media screen and (max-width: 768px) {
-  .container_skills {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.2rem;
-  }
-}
-
-/* Large Mobile Phones */
-@media screen and (max-width: 600px) {
-  .container_skills {
+/* Responsive */
+@media (max-width: 1024px) {
+  .skills-modules-grid {
     grid-template-columns: 1fr;
-    gap: 1.2rem;
   }
+}
 
-  .container_skills .card_skills {
-    padding: 1.5rem;
+@media (max-width: 640px) {
+  .skill-module-panel {
+    padding: 1.5rem 1.4rem;
+  }
+  .panel-title {
+    font-size: 1.05rem;
   }
 }

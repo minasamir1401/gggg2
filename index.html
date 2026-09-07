@@ -3,38 +3,133 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="icon" type="image/svg+xml" href="/portfolio.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f0f1a" />
+  <meta name="theme-color" content="#f7f6fe" />
 
   <!-- Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <!-- Fonts -->
+  <!-- Primary Fonts (Lexend + Plus Jakarta Sans) -->
   <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     media="print" onload="this.media='all'" />
 
-  <!-- Static SEO Fallback -->
+  <!-- Primary SEO -->
+  <title>Mina Samir | Full Stack Developer & Web Scraping Expert | مينا سمير مبرمج</title>
   <meta name="description"
-    content="Mina Samir - Front-end Developer specializing in React, Next.js, and building high-performance web applications." />
+    content="Mina Samir — Full Stack Developer specializing in React, Node.js, Python, and Web Scraping. I build scalable web apps and automated data pipelines. مينا سمير مبرمج فول استاك ومتخصص في استخراج البيانات." />
   <meta name="keywords"
-    content="Mina Samir, Front-End Developer, React, Next.js, Modern Web Design, Portfolio" />
+    content="Mina Samir, مينا سمير, Full Stack Developer, Web Scraper, React Developer, Node.js, Python, Selenium, Puppeteer, مبرمج فول استاك, مبرمج ويب, استخراج البيانات, Next.js, Frontend, Backend, Egypt" />
   <meta name="author" content="Mina Samir" />
   <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://portfolio-18f21.web.app/" />
 
-  <title>Mina Samir | Front-end Developer</title>
+  <!-- Open Graph (Facebook / LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://portfolio-18f21.web.app/" />
+  <meta property="og:title" content="Mina Samir | Full Stack Developer & Web Scraping Expert" />
+  <meta property="og:description"
+    content="Full Stack Developer building scalable web apps and automated data pipelines with React, Node.js, and Python. Available for freelance projects." />
+  <meta property="og:image" content="https://portfolio-18f21.web.app/og-preview.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Mina Samir Portfolio" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mina Samir | Full Stack Developer" />
+  <meta name="twitter:description"
+    content="Full Stack Developer specializing in React, Node.js, Python & Web Scraping. Building robust, scalable digital products." />
+  <meta name="twitter:image" content="https://portfolio-18f21.web.app/og-preview.png" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mina Samir",
+    "alternateName": "مينا سمير",
+    "url": "https://portfolio-18f21.web.app/",
+    "jobTitle": "Full Stack Developer & Web Scraping Expert",
+    "description": "Full Stack Developer specializing in React, Node.js, Python, and Web Scraping automation.",
+    "knowsAbout": ["React", "Node.js", "Python", "Web Scraping", "Selenium", "Puppeteer", "Next.js", "MongoDB"],
+    "sameAs": [
+      "https://github.com/minasamir1401",
+      "https://linkedin.com/in/mina-samir"
+    ],
+    "email": "mina15g4y@gmail.com"
+  }
+  </script>
 </head>
 
 <body>
-  <div
-    style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;">
-    <h1>Mina Samir - Best Front-end Web Developer & Modern Designs</h1>
+  <div id="root">
+    <!-- Semantic fallback content for search engine crawlers before React hydration -->
+    <header>
+      <h1>Mina Samir | Full Stack Developer & Web Scraping Expert | مينا سمير مبرمج فول استاك</h1>
+      <p>Professional Software Engineer specializing in building robust web applications and automated data scraping pipelines using React, Node.js, Python, and advanced scraping frameworks.</p>
+    </header>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <main>
+      <section id="home-fallback">
+        <h2>Mina Samir Portfolio</h2>
+        <p>Welcome to the official portfolio of Mina Samir. I am a Full Stack Developer & Web Scraping Expert based in Egypt. I build pixel-perfect React frontends, scalable Node.js/Python backends, and precise automation scrapers.</p>
+      </section>
+      <section id="about-fallback">
+        <h2>About Mina Samir</h2>
+        <p>I'm a Full Stack Developer with severe expertise in building dynamic end-to-end applications and solving heavy data extraction tasks through powerful Web Scraping techniques. Active in building modern, animated React UIs and writing scalable crawlers using Selenium and Puppeteer.</p>
+      </section>
+      <section id="skills-fallback">
+        <h2>Technical Skills & Expertise</h2>
+        <ul>
+          <li>Frontend: React, Next.js, Redux, Tailwind CSS, HTML5, CSS3, JavaScript, TypeScript</li>
+          <li>Backend & Automation: Node.js, Express, Python, Django, Web Scraping, Selenium, Puppeteer, BeautifulSoup</li>
+          <li>Databases & Tools: MongoDB, PostgreSQL, Firebase, REST APIs, Git, Vercel</li>
+        </ul>
+      </section>
+      <section id="services-fallback">
+        <h2>Professional Services</h2>
+        <article>
+          <h3>Web Development</h3>
+          <p>Immersive, high-performance web applications built with React, Next.js, and Framer Motion.</p>
+        </article>
+        <article>
+          <h3>Backend & APIs</h3>
+          <p>Robust, scalable server-side logic using Node.js, Python, and REST APIs for seamless data flow.</p>
+        </article>
+        <article>
+          <h3>Web Scraping & Automation</h3>
+          <p>Expert data extraction, automated bots, and web scraping using Selenium, Puppeteer, and BeautifulSoup.</p>
+        </article>
+      </section>
+      <section id="projects-fallback">
+        <h2>Featured Projects</h2>
+        <ul>
+          <li><strong>Codex:</strong> An AI-powered programming learning platform combining interactive tutorials similar to W3Schools with AI assistance.</li>
+          <li><strong>Zahabak:</strong> A live tracking platform for gold, silver, and currency rates powered by Python web scraping.</li>
+          <li><strong>Red Gate:</strong> A complete real estate portal featuring a dedicated React dashboard and a robust Node.js backend.</li>
+          <li><strong>Dar Al-Kalima Platform:</strong> An educational platform including an automated backend and a dashboard.</li>
+          <li><strong>FrameLab:</strong> AI-powered image generator built with React for creating unique visuals easily and quickly.</li>
+          <li><strong>Read Up News:</strong> Stay updated with real-time global news fetching from various API sources.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p>&copy; 2026 Mina Samir. All rights reserved. Available for freelance projects. Contact: mina15g4y@gmail.com</p>
+    </footer>
   </div>
-  <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

@@ -2,10 +2,10 @@ import React from "react";
 import { Helmet } from "react-helmet-async";
 
 const SEO = ({ 
-  title = "Mina Samir | Front-end Developer", 
-  description = "Portfolio of Mina Samir - Front-end Developer specializing in React, Next.js, and modern UI design.", 
-  url = "https://minasamir.com",
-  image = "https://minasamir.com/preview-image.png",
+  title = "Mina Samir | Full Stack Developer & Web Scraper", 
+  description = "I'm a Full Stack Developer with severe expertise in building dynamic end-to-end applications and solving heavy data extraction tasks through powerful Web Scraping techniques.", 
+  url = "https://portfolio-18f21.web.app",
+  image = "https://portfolio-18f21.web.app/og-preview.png",
   author = "Mina Samir",
   twitterUsername = "@minasamir1401",
   language = "en"
@@ -14,14 +14,25 @@ const SEO = ({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": author,
+    "alternateName": "مينا سمير",
     "url": url,
     "sameAs": [
       "https://www.linkedin.com/in/mina-samir",
       "https://github.com/minasamir1401"
     ],
-    "jobTitle": "Front-end Developer",
+    "jobTitle": "Full Stack Developer & Web Scraping Expert",
     "image": image,
     "description": description,
+    "gender": "Male",
+    "nationality": {
+      "@type": "Country",
+      "name": "Egypt"
+    },
+    "knowsAbout": ["React", "Node.js", "Python", "Web Scraping", "Selenium", "Puppeteer", "Next.js", "MongoDB", "JavaScript", "TypeScript"],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Freelance"
+    }
   };
 
   const websiteStructuredData = {
@@ -54,7 +65,7 @@ const SEO = ({
       <html lang={language} />
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="keywords" content="مينا سمير مبرمج, مينا سمير فرونت اند, مينا سمير, Mina Samir, Front-End Developer, React, Next.js, Modern UI, Programmer" />
+      <meta name="keywords" content="مينا سمير, مينا سمير مبرمج, مبرمج فول استاك, ويب سكرابينج, استخراج البيانات مصر, مطور ريأكت, مطور ويب, فري لانسر برمجة, Mina Samir, Full Stack Developer, Web Scraping Egypt, React Developer Cairo, Python Automation, Selenium Expert" />
       <meta name="robots" content="index, follow" />
       <meta name="language" content={language} />
       <meta name="viewport" content="width=device-width, initial-scale=1" />

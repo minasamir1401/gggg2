@@ -1,32 +1,93 @@
-nav{
-    background: rgba(0, 0, 0, 0.3);
-    width: max-content;
-    display: flex;
-    padding: 0.7rem 1.7rem;
-    z-index: 10;
-    position: fixed;
-    left: 50%;
-    bottom: 2rem;
-    transform: translateX(-50%);
-    gap: 0.8rem;
-    border-radius: 3rem;
-    backdrop-filter: blur(15px);
+/* ============================================================
+   CYBER LASER DOCK NAV v4.0
+   Floating glass dock with spring layout indicator
+   ============================================================ */
+
+.laser-dock-nav {
+  position: fixed;
+  bottom: 1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  pointer-events: auto;
 }
 
-nav a{
-    background: transparent;
-    padding: 0.8rem;
-    border-radius: 50%;
-    color: var(--color-light);
-    font-size: 1.1rem;
-    display: flex;
+.dock-glass-capsule {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(8, 12, 32, 0.85);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  border-radius: 9999px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75), 0 0 25px rgba(0, 242, 254, 0.15);
+  position: relative;
 }
 
-nav a:hover{
-    background: rgba(0,0,0,0.2);
+.dock-link-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 9999px;
+  color: var(--text-300);
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  z-index: 1;
 }
 
-nav a.active{
-    background: var(--color-primary);
-    color: var(--color-white);
+.dock-link-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.dock-link-label {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+.dock-link-item:hover {
+  color: #ffffff;
+}
+
+.dock-link-item.active {
+  color: #ffffff;
+}
+
+/* Active Glowing Laser Pill */
+.dock-active-laser-pill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.9) 0%, rgba(6, 182, 212, 0.9) 100%);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  z-index: 0;
+}
+
+@media (min-width: 900px) {
+  .dock-link-label {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 600px) {
+  .laser-dock-nav {
+    bottom: 1.2rem;
+  }
+  .dock-link-item {
+    padding: 0.55rem 0.85rem;
+    font-size: 1.2rem;
+  }
 }

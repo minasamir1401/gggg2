@@ -1,15 +1,29 @@
 import React from 'react'
-import { FaLinkedin } from "react-icons/fa";
-import { FaGithub } from "react-icons/fa";
-import { FaDribbble } from "react-icons/fa";
-
+import { motion } from 'framer-motion'
+import { FaLinkedin, FaGithub, FaDribbble } from "react-icons/fa";
 
 function HomeSocials() {
+  const socials = [
+    { icon: <FaLinkedin />, url: 'https://linkedin.com/in/mina-samir', label: 'LinkedIn Profile', id: 'linkedin-link' },
+    { icon: <FaGithub />,   url: 'https://github.com/mina-samir',   label: 'GitHub Profile',   id: 'github-link' },
+    { icon: <FaDribbble />, url: 'https://dribbble.com/mina-samir', label: 'Dribbble Profile', id: 'dribbble-link' },
+  ];
+
   return (
     <div className='home-socials'>
-        <a href="https://linkedin.com/in/mina-samir" target='_blank' id="linkedin-link" aria-label="LinkedIn Profile"><FaLinkedin /></a>
-        <a href="https://github.com/mina-samir" target='_blank' id="github-link" aria-label="GitHub Profile"><FaGithub /></a>
-        <a href="https://dribbble.com/mina-samir" target='_blank' id="dribbble-link" aria-label="Dribbble Profile"><FaDribbble /></a>
+      {socials.map((s) => (
+        <motion.a
+          whileHover={{ scale: 1.12, y: -5 }}
+          key={s.id}
+          id={s.id}
+          href={s.url}
+          target='_blank'
+          rel="noopener noreferrer"
+          aria-label={s.label}
+        >
+          {s.icon}
+        </motion.a>
+      ))}
     </div>
   )
 }
