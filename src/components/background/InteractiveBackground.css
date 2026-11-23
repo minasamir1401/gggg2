@@ -1,96 +1,61 @@
 /* ============================================================
-   ELEGANT VIBRANT BACKGROUND SYSTEM v5.1
-   Rich colors, smooth ambient light, calm laser aesthetics
+   AMBIENT ARCHITECTURAL BACKGROUND SYSTEM
+   Zero expensive CSS filter blurs; pure radial-gradient GPU layers
    ============================================================ */
 
 .laser-bg-container {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   z-index: -10;
   overflow: hidden;
-  background-color: #07091e;
+  background-color: #050713;
   pointer-events: none;
 }
 
-/* ── Saturated Ambient Color Orbs ── */
 .color-aurora-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
   pointer-events: none;
-  will-change: transform;
 }
 
 .aurora-violet {
-  top: -10%;
-  left: 15%;
-  width: 650px;
-  height: 650px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.42) 0%, rgba(124, 58, 237, 0.2) 50%, transparent 70%);
-  animation: orbDrift1 20s ease-in-out infinite alternate;
+  top: -18%;
+  left: 8%;
+  width: 720px;
+  height: 720px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, rgba(124, 58, 237, 0.08) 42%, transparent 70%);
 }
 
 .aurora-cyan {
-  bottom: 5%;
-  right: -5%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.38) 0%, rgba(14, 165, 233, 0.18) 50%, transparent 70%);
-  animation: orbDrift2 24s ease-in-out infinite alternate;
+  bottom: -10%;
+  right: -8%;
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(14, 165, 233, 0.06) 44%, transparent 70%);
 }
 
 .aurora-magenta {
-  top: 40%;
-  left: -10%;
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.32) 0%, rgba(219, 39, 119, 0.15) 50%, transparent 70%);
-  animation: orbDrift3 18s ease-in-out infinite alternate;
+  top: 38%;
+  left: -14%;
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.12) 0%, rgba(219, 39, 119, 0.04) 45%, transparent 70%);
 }
 
-.aurora-blue {
-  bottom: 25%;
-  left: 35%;
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, rgba(37, 99, 235, 0.12) 50%, transparent 70%);
-  animation: orbDrift1 26s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes orbDrift1 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(50px, 35px, 0) scale(1.1); }
-  100% { transform: translate3d(-30px, 60px, 0) scale(0.95); }
-}
-
-@keyframes orbDrift2 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-50px, -40px, 0) scale(1.12); }
-  100% { transform: translate3d(30px, -20px, 0) scale(0.95); }
-}
-
-@keyframes orbDrift3 {
-  0% { transform: translate3d(0, 0, 0) scale(0.95); }
-  50% { transform: translate3d(40px, -30px, 0) scale(1.08); }
-  100% { transform: translate3d(-25px, 25px, 0) scale(1); }
-}
-
-/* ── Subtle Cyber Grid ── */
 .subtle-laser-grid {
   position: absolute;
   inset: 0;
-  background-image: 
-    linear-gradient(to right, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 40%, rgba(0, 0, 0, 0.2) 100%);
-  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 40%, rgba(0, 0, 0, 0.2) 100%);
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.15) 100%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.15) 100%);
   pointer-events: none;
 }
 
-/* ── Canvas ── */
 .laser-canvas {
   position: absolute;
   inset: 0;
@@ -99,10 +64,29 @@
   pointer-events: none;
 }
 
-/* ── Radial Vignette ── */
 .laser-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 45%, rgba(7, 9, 30, 0.75) 100%);
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(5, 7, 19, 0.78) 100%);
   pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .aurora-violet {
+    width: 420px;
+    height: 420px;
+    top: -8%;
+    left: -15%;
+  }
+
+  .aurora-cyan {
+    width: 380px;
+    height: 380px;
+    right: -20%;
+    bottom: 5%;
+  }
+
+  .aurora-magenta {
+    display: none;
+  }
 }

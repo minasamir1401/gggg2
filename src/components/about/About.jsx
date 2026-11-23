@@ -41,14 +41,14 @@ export default function About() {
         {/* Section Header */}
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h5>// DISCOVER_IDENTITY</h5>
-          <h2>Behind The Code</h2>
-          <p>Architecting seamless web experiences and high-precision automation systems from the ground up.</p>
+          <h5>About Me</h5>
+          <h2>Engineering With Precision</h2>
+          <p>Architecting dependable web platforms and automated data systems built to scale in production.</p>
         </motion.div>
 
         {/* Bento Grid Architecture */}
@@ -57,7 +57,7 @@ export default function About() {
           variants={bentoVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, amount: 0.08 }}
         >
 
           {/* ── BENTO 1: Bio & Engineering Philosophy (Large Span) ── */}
@@ -70,18 +70,17 @@ export default function About() {
               <span className="bento-label">Philosophy &amp; Drive</span>
             </div>
 
-            <h3 className="bento-title">Bridging Elegant Interfaces with Mission-Critical Power</h3>
+            <h3 className="bento-title">Bridging Refined Interfaces with Production-Grade Reliability</h3>
 
             <p className="bento-text">
-              I am a Full Stack Developer and Data Extraction Specialist driven by the obsession to build
-              clean, high-velocity digital products. From reactive frontends that dazzle users to robust backend
-              microservices and headless scrapers handling millions of requests, I turn complexity into elegant,
-              scalable solutions.
+              I am a Full-Stack Developer and Data Automation Engineer focused on shipping clean,
+              maintainable software. From responsive Next.js and React storefronts to resilient Node.js
+              and Python backend services, every system is engineered for clarity, speed, and real business impact.
             </p>
 
             <div className="bento-terminal-quote">
               <span className="quote-prompt">$</span>
-              <code>"Transforming ambitious visions into resilient, production-ready reality."</code>
+              <code>"Turning complex requirements into clear, durable software architecture."</code>
             </div>
 
             <div className="bento-tags-row">

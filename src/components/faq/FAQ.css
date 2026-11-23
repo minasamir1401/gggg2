@@ -70,13 +70,12 @@
 }
 
 .faq-card {
-  background: rgba(17, 17, 26, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(165deg, rgba(16, 22, 50, 0.9) 0%, rgba(10, 14, 34, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   overflow: hidden;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(12px);
 }
 
 .faq-card:hover {
@@ -199,9 +198,8 @@
   gap: 2rem;
   padding: 2rem 2.5rem;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(30, 27, 75, 0.6) 0%, rgba(17, 24, 39, 0.75) 100%);
+  background: linear-gradient(135deg, rgba(24, 24, 62, 0.92) 0%, rgba(13, 18, 40, 0.95) 100%);
   border: 1px solid rgba(168, 85, 247, 0.25);
-  backdrop-filter: blur(16px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
 

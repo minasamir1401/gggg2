@@ -53,14 +53,14 @@ export default function Context() {
         {/* Section Header */}
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h5>// SECURE_CHANNEL</h5>
-          <h2>Initiate Transmission</h2>
-          <p>Ready to deploy a high-velocity application or scale your data operations? Let's connect.</p>
+          <h5>Get In Touch</h5>
+          <h2>Start a Conversation</h2>
+          <p>Ready to launch a high-performance web platform or scale your automation systems? Let's discuss your goals.</p>
         </motion.div>
 
         <div className="contact-terminal-grid">
@@ -70,16 +70,16 @@ export default function Context() {
             className="contact-info-panel"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.1 }}
             variants={fadeUp}
           >
             <div className="panel-cyber-tag">
               <span className="terminal-dot" />
-              <span>DIRECT_CONTACT // STATUS: ONLINE</span>
+              <span>DIRECT CONTACT • AVAILABLE</span>
             </div>
 
             <h3 className="contact-headline">
-              Let's Build Something <span className="highlight-text">Extraordinary</span>.
+              Let's Build Something <span className="highlight-text">Exceptional</span>.
             </h3>
 
             <p className="contact-subtext">
@@ -158,13 +158,13 @@ export default function Context() {
               <span className="term-dot red" />
               <span className="term-dot yellow" />
               <span className="term-dot green" />
-              <span className="term-title">MESSAGE_TRANSMITTER.EXE</span>
+              <span className="term-title">NEW PROJECT INQUIRY</span>
             </div>
 
             {sentSuccess && (
               <div className="transmission-success-banner">
                 <HiOutlineSparkles />
-                <span>Transmission Received! I will reach out shortly.</span>
+                <span>Message received! I will get back to you shortly.</span>
               </div>
             )}
 
@@ -198,7 +198,7 @@ export default function Context() {
 
               {/* Row 2: Subject Dropdown */}
               <div className="cyber-input-group">
-                <label htmlFor="subject">Transmission Subject</label>
+                <label htmlFor="subject">Project Type</label>
                 <select id="subject" name="subject">
                   <option>New Web App Development</option>
                   <option>Web Scraping &amp; Data Pipeline</option>
@@ -210,7 +210,7 @@ export default function Context() {
 
               {/* Row 3: Message Textarea */}
               <div className="cyber-input-group">
-                <label htmlFor="message">Message Payload</label>
+                <label htmlFor="message">Project Details</label>
                 <textarea
                   id="message"
                   name="message"
@@ -231,12 +231,12 @@ export default function Context() {
                 {sending ? (
                   <>
                     <span className="submit-spinner" />
-                    <span>Transmitting Signal...</span>
+                    <span>Sending Message...</span>
                   </>
                 ) : (
                   <>
                     <FiSend className="btn-send-icon" />
-                    <span>Transmit Signal</span>
+                    <span>Send Message</span>
                     <HiOutlineLightningBolt className="btn-bolt-icon" />
                   </>
                 )}

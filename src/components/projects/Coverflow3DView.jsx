@@ -1,132 +1,129 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  GithubIcon,
+  ExternalLinkIcon,
+  StarIcon,
+  CodeTagIcon,
+  useViewportWidth,
+  getProjectDomainLabel,
+  getTechIcon,
+} from "./projectUtils";
 
-// SVG Icons
 const ChevronLeftIcon = () => (
-  <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24" aria-hidden="true">
     <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
   </svg>
 );
 
 const ChevronRightIcon = () => (
-  <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24" aria-hidden="true">
     <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-  </svg>
-);
-
-const ExternalLinkIcon = () => (
-  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-  </svg>
-);
-
-const GithubIcon = () => (
-  <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16">
-    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
   </svg>
 );
 
 export default function Coverflow3DView({ projects }) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [isDragging, setIsDragging] = useState(false);
-  const [dragOffset, setDragOffset] = useState(0);
+
+  const vw = useViewportWidth();
+  const isMobile = vw < 768;
 
   const containerRef = useRef(null);
   const startXRef = useRef(0);
+  const startYRef = useRef(0);
   const currentDragXRef = useRef(0);
+  const dragAxisRef = useRef(null);
   const hasMovedRef = useRef(false);
 
   const total = projects?.length || 0;
 
   useEffect(() => {
     setCurrentIndex(0);
+    setDirection(1);
   }, [projects]);
 
   const goToNext = useCallback(() => {
-    if (total === 0) return;
+    if (total <= 1) return;
+    setDirection(1);
     setCurrentIndex((prev) => (prev + 1) % total);
   }, [total]);
 
   const goToPrev = useCallback(() => {
-    if (total === 0) return;
+    if (total <= 1) return;
+    setDirection(-1);
     setCurrentIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  const rafRef = useRef(null);
+  const jumpToIndex = useCallback(
+    (targetIdx) => {
+      if (targetIdx === currentIndex || total === 0) return;
+      let diff = targetIdx - currentIndex;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+      setDirection(diff >= 0 ? 1 : -1);
+      setCurrentIndex(targetIdx);
+    },
+    [currentIndex, total]
+  );
 
-  // --- Mouse & Touch Drag Handlers ---
-  const handleDragStart = (clientX) => {
-    setIsDragging(true);
-    startXRef.current = clientX;
-    currentDragXRef.current = clientX;
-    hasMovedRef.current = false;
-    setDragOffset(0);
-  };
-
-  const handleDragMove = (clientX) => {
-    if (!isDragging) return;
-    currentDragXRef.current = clientX;
-    const diff = clientX - startXRef.current;
-    if (Math.abs(diff) > 5) {
-      hasMovedRef.current = true;
-    }
-    if (!rafRef.current) {
-      rafRef.current = requestAnimationFrame(() => {
-        setDragOffset(diff);
-        rafRef.current = null;
-      });
-    }
-  };
-
-  const handleDragEnd = () => {
-    if (!isDragging) return;
-    setIsDragging(false);
-    if (rafRef.current) {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    }
-
-    const diff = currentDragXRef.current - startXRef.current;
-    if (diff < -40) {
-      goToNext();
-    } else if (diff > 40) {
-      goToPrev();
-    }
-    setDragOffset(0);
-  };
-
-  // Mouse events
   const onMouseDown = (e) => {
-    if (e.button !== 0) return;
-    handleDragStart(e.clientX);
+    if (e.button !== 0 || isMobile) return;
+    setIsDragging(true);
+    startXRef.current = e.clientX;
+    currentDragXRef.current = e.clientX;
+    hasMovedRef.current = false;
   };
 
   const onMouseMove = (e) => {
-    handleDragMove(e.clientX);
+    if (!isDragging) return;
+    currentDragXRef.current = e.clientX;
+    if (Math.abs(e.clientX - startXRef.current) > 6) {
+      hasMovedRef.current = true;
+    }
   };
 
-  const onMouseUp = () => {
-    handleDragEnd();
+  const onMouseUpOrLeave = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    const diff = currentDragXRef.current - startXRef.current;
+    if (diff < -45) goToNext();
+    else if (diff > 45) goToPrev();
   };
 
-  const onMouseLeave = () => {
-    if (isDragging) handleDragEnd();
-  };
-
-  // Touch events
   const onTouchStart = (e) => {
-    handleDragStart(e.touches[0].clientX);
+    const touch = e.touches[0];
+    startXRef.current = touch.clientX;
+    startYRef.current = touch.clientY;
+    currentDragXRef.current = touch.clientX;
+    dragAxisRef.current = null;
+    hasMovedRef.current = false;
   };
 
   const onTouchMove = (e) => {
-    handleDragMove(e.touches[0].clientX);
+    const touch = e.touches[0];
+    const dx = touch.clientX - startXRef.current;
+    const dy = touch.clientY - startYRef.current;
+
+    if (!dragAxisRef.current && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      dragAxisRef.current = Math.abs(dx) > Math.abs(dy) * 1.15 ? "x" : "y";
+    }
+
+    if (dragAxisRef.current === "x") {
+      currentDragXRef.current = touch.clientX;
+      hasMovedRef.current = true;
+    }
   };
 
   const onTouchEnd = () => {
-    handleDragEnd();
+    if (dragAxisRef.current !== "x") return;
+    const diff = currentDragXRef.current - startXRef.current;
+    if (diff < -36) goToNext();
+    else if (diff > 36) goToPrev();
+    dragAxisRef.current = null;
   };
 
-  // Horizontal wheel navigation only (prevents hijacking vertical page scroll)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -134,7 +131,6 @@ export default function Coverflow3DView({ projects }) {
     let isThrottled = false;
     const handleWheel = (e) => {
       if (isThrottled) return;
-      // Only react to intentional horizontal scroll (e.g. trackpad swipe), NEVER vertical page scroll
       if (Math.abs(e.deltaX) > 30 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 2) {
         isThrottled = true;
         if (e.deltaX > 0) goToNext();
@@ -150,15 +146,219 @@ export default function Coverflow3DView({ projects }) {
   }, [goToNext, goToPrev]);
 
   if (!projects || projects.length === 0) {
-    return <div className="coverflow-empty">No projects found.</div>;
+    return <div className="coverflow-empty">No projects found in this category.</div>;
+  }
+
+  const activeProject = projects[currentIndex] || projects[0];
+  const maxVisibleOffset = Math.min(
+    isMobile ? 1 : 2,
+    Math.max(0, Math.floor((total - 2) / 2))
+  );
+
+  const stepX = isMobile ? (vw < 400 ? 150 : 175) : 300;
+
+  const visibleItems = [];
+  for (let i = 0; i < total; i++) {
+    let offset = i - currentIndex;
+    if (offset > total / 2) offset -= total;
+    if (offset < -total / 2) offset += total;
+    if (Math.abs(offset) <= maxVisibleOffset) {
+      visibleItems.push({ project: projects[i], idx: i, offset });
+    }
+  }
+
+  if (isMobile) {
+    return (
+      <div className="coverflow-mobile-shell">
+        <div className="coverflow-mobile-topbar">
+          <div className="coverflow-dots">
+            <span className="dot dot-red" />
+            <span className="dot dot-yellow" />
+            <span className="dot dot-green" />
+          </div>
+
+          <div className="coverflow-mobile-meta">
+            <span className="coverflow-mobile-category">{activeProject.category}</span>
+            <CodeTagIcon size={15} />
+          </div>
+        </div>
+
+        <div
+          className="coverflow-mobile-stage"
+          ref={containerRef}
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+        >
+          <div className="coverflow-mobile-track">
+            <AnimatePresence initial={false} custom={direction}>
+              {visibleItems.map(({ project, idx, offset }) => {
+                const isCenter = offset === 0;
+                const translateX = offset * stepX;
+                const translateZ = isCenter ? 36 : -95;
+                const rotateY = isCenter ? 0 : offset < 0 ? 34 : -34;
+                const scale = isCenter ? 1 : 0.78;
+                const opacity = isCenter ? 1 : 0.72;
+                const zIndex = isCenter ? 20 : 10;
+
+                const enterOffset = direction >= 0 ? 1.8 : -1.8;
+                const exitOffset = direction >= 0 ? -1.8 : 1.8;
+
+                return (
+                  <motion.div
+                    key={project.id}
+                    custom={direction}
+                    className={`coverflow-mobile-frame-item ${isCenter ? "is-center" : "is-side"}`}
+                    initial={{
+                      x: enterOffset * stepX,
+                      z: -120,
+                      rotateY: enterOffset < 0 ? 34 : -34,
+                      scale: 0.72,
+                      opacity: 0,
+                    }}
+                    animate={{
+                      x: translateX,
+                      z: translateZ,
+                      rotateY,
+                      scale,
+                      opacity,
+                    }}
+                    exit={{
+                      x: exitOffset * stepX,
+                      z: -120,
+                      rotateY: exitOffset < 0 ? 34 : -34,
+                      scale: 0.72,
+                      opacity: 0,
+                    }}
+                    transition={{
+                      duration: 0.28,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    style={{ zIndex }}
+                    onClick={() => {
+                      if (hasMovedRef.current) return;
+                      if (!isCenter) jumpToIndex(idx);
+                    }}
+                  >
+                    <div className="coverflow-mobile-frame">
+                      <div className="mobile-frame-bar">
+                        <span className="dot dot-red" />
+                        <span className="dot dot-yellow" />
+                        <span className="dot dot-green" />
+                      </div>
+                      <div className="mobile-frame-img-wrap">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          decoding="async"
+                          className="mobile-frame-img"
+                        />
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
+          </div>
+        </div>
+
+        <div className="coverflow-mobile-controls">
+          <button
+            type="button"
+            className="coverflow-mobile-arrow"
+            onClick={goToPrev}
+            aria-label="Previous Project"
+          >
+            <ChevronLeftIcon />
+          </button>
+
+          <div className="coverflow-pagination">
+            {projects.map((p, idx) => (
+              <button
+                key={p.id}
+                type="button"
+                className={`pagination-pill ${idx === currentIndex ? "active" : ""}`}
+                onClick={() => jumpToIndex(idx)}
+                aria-label={`View ${p.title}`}
+                title={p.title}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="coverflow-mobile-arrow"
+            onClick={goToNext}
+            aria-label="Next Project"
+          >
+            <ChevronRightIcon />
+          </button>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeProject.id}
+            className="coverflow-mobile-details"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+          >
+            <div className="mobile-details-title-row">
+              <h3 className="coverflow-mobile-title">{activeProject.title}</h3>
+              {activeProject.featured && (
+                <span className="coverflow-mobile-featured">
+                  <StarIcon size={10} />
+                  <span>Featured</span>
+                </span>
+              )}
+            </div>
+
+            <p className="coverflow-mobile-desc">{activeProject.brief}</p>
+
+            <div className="coverflow-mobile-tech">
+              {activeProject.tech.map((t, i) => (
+                <span key={i} className="coverflow-mobile-tech-pill">
+                  <span className="mobile-tech-icon">{getTechIcon(t)}</span>
+                  <span>{t}</span>
+                </span>
+              ))}
+            </div>
+
+            <div className="coverflow-mobile-actions">
+              {activeProject.demo && activeProject.demo !== "#" && (
+                <a
+                  href={activeProject.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="coverflow-mobile-btn coverflow-mobile-btn-primary"
+                >
+                  <span>Live Demo</span>
+                  <ExternalLinkIcon size={14} />
+                </a>
+              )}
+              {activeProject.github && activeProject.github !== "#" && (
+                <a
+                  href={activeProject.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="coverflow-mobile-btn coverflow-mobile-btn-secondary"
+                >
+                  <GithubIcon size={15} />
+                  <span>Code</span>
+                </a>
+              )}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    );
   }
 
   return (
     <div className="coverflow-wrapper">
-      {/* Background radial glow */}
       <div className="coverflow-ambient-glow" aria-hidden="true" />
 
-      {/* Top Controls & Counter */}
       <div className="coverflow-header-row">
         <div className="coverflow-counter">
           <span className="current-num">{String(currentIndex + 1).padStart(2, "0")}</span>
@@ -167,188 +367,188 @@ export default function Coverflow3DView({ projects }) {
         </div>
 
         <div className="coverflow-drag-hint">
-          <span className="drag-hand-icon">↔</span>
-          <span>Swipe or click arrows to explore</span>
+          <span>Swipe, drag, or click arrows to explore</span>
         </div>
       </div>
 
-      {/* 3D Stage Arena */}
       <div
         className={`coverflow-stage ${isDragging ? "is-dragging" : ""}`}
         ref={containerRef}
         onMouseDown={onMouseDown}
         onMouseMove={onMouseMove}
-        onMouseUp={onMouseUp}
-        onMouseLeave={onMouseLeave}
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={onTouchEnd}
+        onMouseUp={onMouseUpOrLeave}
+        onMouseLeave={onMouseUpOrLeave}
       >
-        {/* Navigation Arrow Buttons */}
-        <button
-          className="coverflow-nav-btn prev-btn"
-          onClick={(e) => {
-            e.stopPropagation();
-            goToPrev();
-          }}
-          title="Previous Project"
-        >
-          <ChevronLeftIcon />
-        </button>
+        {total > 1 && (
+          <>
+            <button
+              type="button"
+              className="coverflow-nav-btn prev-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                goToPrev();
+              }}
+              aria-label="Previous Project"
+              title="Previous Project"
+            >
+              <ChevronLeftIcon />
+            </button>
 
-        <button
-          className="coverflow-nav-btn next-btn"
-          onClick={(e) => {
-            e.stopPropagation();
-            goToNext();
-          }}
-          title="Next Project"
-        >
-          <ChevronRightIcon />
-        </button>
+            <button
+              type="button"
+              className="coverflow-nav-btn next-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                goToNext();
+              }}
+              aria-label="Next Project"
+              title="Next Project"
+            >
+              <ChevronRightIcon />
+            </button>
+          </>
+        )}
 
-        {/* 3D Cards Track */}
         <div className="coverflow-track">
-          {projects.map((project, idx) => {
-            let offset = idx - currentIndex;
+          <AnimatePresence initial={false} custom={direction}>
+            {visibleItems.map(({ project, idx, offset }) => {
+              const isCenter = offset === 0;
+              const translateX = offset * stepX;
+              const translateZ = isCenter ? 40 : -Math.abs(offset) * 120;
+              const rotateY = isCenter ? 0 : offset < 0 ? 28 : -28;
+              const scale = isCenter ? 1 : 0.84;
+              const opacity = isCenter ? 1 : Math.max(0.35, 0.85 - Math.abs(offset) * 0.25);
+              const zIndex = 20 - Math.abs(offset);
 
-            // Handle cyclic wrap-around so cards flow infinitely
-            if (offset > total / 2) offset -= total;
-            if (offset < -total / 2) offset += total;
+              const enterOffset = direction >= 0 ? maxVisibleOffset + 0.75 : -(maxVisibleOffset + 0.75);
+              const exitOffset = direction >= 0 ? -(maxVisibleOffset + 0.75) : maxVisibleOffset + 0.75;
 
-            const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-            const isTiny = typeof window !== "undefined" && window.innerWidth < 480;
-            const maxVisibleOffset = isTiny ? 1 : 2;
-            const isVisible = Math.abs(offset) <= maxVisibleOffset;
-            const isCenter = offset === 0;
-
-            // Clamp visual offset to [-2.5, 2.5] so off-screen cards never fly across center
-            const visualOffset = Math.max(-2.5, Math.min(2.5, offset));
-            const stepX = isTiny ? 140 : isMobile ? 190 : 310;
-            const dragInfluence = isDragging ? dragOffset * 0.12 : 0;
-            const translateX = visualOffset * stepX + dragInfluence;
-            const translateZ = isCenter ? 50 : -Math.abs(visualOffset) * 140;
-            const rotateY = isCenter ? (dragOffset * -0.03) : visualOffset < 0 ? 32 : -32;
-            const scale = isCenter ? 1.02 : 0.84;
-            const opacity = !isVisible ? 0 : isCenter ? 1 : Math.max(0.25, 0.85 - Math.abs(visualOffset) * 0.3);
-            const zIndex = 20 - Math.abs(visualOffset);
-
-            return (
-              <motion.div
-                key={project.id}
-                className={`coverflow-card-item ${isCenter ? "center-card" : "side-card"}`}
-                animate={{
-                  x: translateX,
-                  z: translateZ,
-                  rotateY: rotateY,
-                  scale: isVisible ? scale : 0.6,
-                  opacity: opacity,
-                }}
-                transition={{
-                  duration: isDragging ? 0 : isVisible ? 0.32 : 0,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                style={{
-                  zIndex,
-                  display: isVisible ? "block" : "none",
-                  pointerEvents: isCenter ? "auto" : isVisible ? "auto" : "none",
-                }}
-                onClick={() => {
-                  if (hasMovedRef.current) return;
-                  if (!isCenter) setCurrentIndex(idx);
-                }}
-              >
-                <article className="coverflow-card">
-                  {/* Browser / Device Window Mockup Bar */}
-                  <div className="coverflow-card-header">
-                    <div className="coverflow-dots">
-                      <span className="dot dot-red" />
-                      <span className="dot dot-yellow" />
-                      <span className="dot dot-green" />
-                    </div>
-
-                    <div className="coverflow-url-tag">
-                      <span>{project.title.toLowerCase().replace(/\s+/g, "-")}.app</span>
-                    </div>
-
-                    <span className="coverflow-category-badge">{project.category}</span>
-                  </div>
-
-                  {/* Project Screenshot Canvas */}
-                  <div className="coverflow-card-image-area">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      loading="lazy"
-                      className="coverflow-card-img"
-                    />
-                    <div className="coverflow-image-sheen" />
-                    {project.featured && (
-                      <div className="coverflow-featured-ribbon">
-                        <span>★ Featured</span>
+              return (
+                <motion.div
+                  key={project.id}
+                  custom={direction}
+                  className={`coverflow-card-item ${isCenter ? "center-card" : "side-card"}`}
+                  initial={{
+                    x: enterOffset * stepX,
+                    z: -160,
+                    rotateY: enterOffset < 0 ? 28 : -28,
+                    scale: 0.78,
+                    opacity: 0,
+                  }}
+                  animate={{
+                    x: translateX,
+                    z: translateZ,
+                    rotateY,
+                    scale,
+                    opacity,
+                  }}
+                  exit={{
+                    x: exitOffset * stepX,
+                    z: -160,
+                    rotateY: exitOffset < 0 ? 28 : -28,
+                    scale: 0.78,
+                    opacity: 0,
+                  }}
+                  transition={{
+                    duration: 0.3,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{ zIndex }}
+                  onClick={() => {
+                    if (hasMovedRef.current) return;
+                    if (!isCenter) jumpToIndex(idx);
+                  }}
+                >
+                  <article className="coverflow-card">
+                    <div className="coverflow-card-header">
+                      <div className="coverflow-dots">
+                        <span className="dot dot-red" />
+                        <span className="dot dot-yellow" />
+                        <span className="dot dot-green" />
                       </div>
-                    )}
-                  </div>
 
-                  {/* Card Content & Details (As seen in Screenshot 2) */}
-                  <div className="coverflow-card-content">
-                    <div className="content-meta-bar">
-                      <h3 className="coverflow-card-title">{project.title}</h3>
+                      <div className="coverflow-url-tag">
+                        <span>{getProjectDomainLabel(project)}</span>
+                      </div>
+
+                      <span className="coverflow-category-badge">{project.category}</span>
                     </div>
 
-                    <p className="coverflow-card-desc">{project.brief}</p>
-
-                    {/* Tech Stack Chips */}
-                    <div className="coverflow-tech-chips">
-                      {project.tech.map((t, i) => (
-                        <span key={i} className="coverflow-tech-pill">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="coverflow-card-actions">
-                      {project.demo && project.demo !== "#" && (
-                        <a
-                          href={project.demo}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="coverflow-btn coverflow-btn-primary"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <span>Live Demo</span>
-                          <ExternalLinkIcon />
-                        </a>
-                      )}
-                      {project.github && project.github !== "#" && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="coverflow-btn coverflow-btn-secondary"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <GithubIcon />
-                          <span>Code</span>
-                        </a>
+                    <div className="coverflow-card-image-area">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        decoding="async"
+                        className="coverflow-card-img"
+                      />
+                      <div className="coverflow-image-sheen" />
+                      {project.featured && (
+                        <div className="coverflow-featured-ribbon">
+                          <StarIcon size={10} />
+                          <span>Featured</span>
+                        </div>
                       )}
                     </div>
-                  </div>
-                </article>
-              </motion.div>
-            );
-          })}
+
+                    <div className="coverflow-card-content">
+                      <div>
+                        <h3 className="coverflow-card-title">{project.title}</h3>
+                        <p className="coverflow-card-desc">{project.brief}</p>
+                      </div>
+
+                      <div className="coverflow-card-bottom">
+                        <div className="coverflow-tech-chips">
+                          {project.tech.map((t, i) => (
+                            <span key={i} className="coverflow-tech-pill">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="coverflow-card-actions">
+                          {project.demo && project.demo !== "#" && (
+                            <a
+                              href={project.demo}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="coverflow-btn coverflow-btn-primary"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <span>Live Demo</span>
+                              <ExternalLinkIcon size={13} />
+                            </a>
+                          )}
+                          {project.github && project.github !== "#" && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="coverflow-btn coverflow-btn-secondary"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <GithubIcon size={14} />
+                              <span>Code</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* Pagination Dot Indicators */}
       <div className="coverflow-pagination">
         {projects.map((p, idx) => (
           <button
             key={p.id}
+            type="button"
             className={`pagination-pill ${idx === currentIndex ? "active" : ""}`}
-            onClick={() => setCurrentIndex(idx)}
+            onClick={() => jumpToIndex(idx)}
+            aria-label={`View ${p.title}`}
             title={p.title}
           />
         ))}

@@ -5,10 +5,8 @@
 
 .cyber-footer {
   position: relative;
-  background: rgba(4, 6, 16, 0.92);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  padding: 5rem 0 3rem;
+  background: rgba(4, 6, 16, 0.96);
+  padding: 4.5rem 0 6.5rem;
   overflow: hidden;
   z-index: 2;
 }
@@ -229,6 +227,9 @@
 @media (max-width: 900px) {
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2.25rem;
+  }
+  .cyber-footer {
+    padding: 3.5rem 0 6rem;
   }
 }

@@ -30,13 +30,13 @@ export default function Footer() {
             </p>
             <div className="footer-status-chip">
               <span className="chip-beacon" />
-              <span>SYSTEMS_STATUS: 100% OPERATIONAL</span>
+              <span>Available for New Projects</span>
             </div>
           </div>
 
           {/* Navigation Links */}
           <div className="footer-links-col">
-            <h4 className="footer-col-title">Index //</h4>
+            <h4 className="footer-col-title">Navigation</h4>
             <ul className="footer-nav-list">
               <li><a href="#home">Home</a></li>
               <li><a href="#about">About</a></li>
@@ -49,7 +49,7 @@ export default function Footer() {
 
           {/* Connect & Back-to-top */}
           <div className="footer-connect-col">
-            <h4 className="footer-col-title">Connect //</h4>
+            <h4 className="footer-col-title">Connect</h4>
             <div className="footer-social-rings">
               <a href="mailto:mina15g4y@gmail.com" aria-label="Direct Email" title="Email">
                 <MdOutlineEmail />
@@ -63,7 +63,7 @@ export default function Footer() {
             </div>
 
             <button type="button" onClick={scrollToTop} className="scroll-top-btn" title="Back to top">
-              <span>Ascend to Top</span>
+              <span>Back to Top</span>
               <HiOutlineArrowNarrowUp className="scroll-icon" />
             </button>
           </div>
@@ -72,10 +72,10 @@ export default function Footer() {
 
         {/* Copyright Bar */}
         <div className="footer-bottom-bar">
-          <p>© {new Date().getFullYear()} Mina Samir. Engineered with React &amp; Cyber Precision.</p>
+          <p>© {new Date().getFullYear()} Mina Samir. All rights reserved.</p>
           <div className="footer-sub-tag">
             <HiOutlineSparkles className="sub-sparkle" />
-            <span>High-End Architecture</span>
+            <span>Full-Stack Architecture</span>
           </div>
         </div>
       </div>

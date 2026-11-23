@@ -1,31 +1,22 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import './LaserScrollProgress.css';
 
 export default function LaserScrollProgress() {
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const progress = Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100));
-        setScrollProgress(progress);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
     <div className="laser-scroll-container" aria-hidden="true">
       <div className="laser-scroll-track">
-        <div
+        <motion.div
           className="laser-scroll-beam"
-          style={{ width: `${scrollProgress}%` }}
-        >
-          <div className="laser-beam-head" />
-        </div>
+          style={{ scaleX, transformOrigin: '0% 50%' }}
+        />
       </div>
     </div>
   );

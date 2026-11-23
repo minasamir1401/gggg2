@@ -9,7 +9,7 @@ const milestones = [
     year: '2021',
     role: 'Frontend & UI Engineer',
     company: 'Pixel Perfect Corp',
-    tag: 'FOUNDATION // COMPONENT_ARCHITECTURE',
+    tag: 'FOUNDATION // UI ARCHITECTURE',
     color: '#8b5cf6',
     glowColor: 'rgba(139, 92, 246, 0.5)',
     description: 'Mastered component-driven architecture in React and Vue. Crafted pixel-accurate responsive interfaces with fluid micro-interactions and rigorous cross-browser consistency.',
@@ -19,7 +19,7 @@ const milestones = [
     year: '2023',
     role: 'Full Stack & Automation Specialist',
     company: 'CloudScale Systems',
-    tag: 'EXPANSION // PIPELINE_AUTOMATION',
+    tag: 'EXPANSION // API & AUTOMATION',
     color: '#00f2fe',
     glowColor: 'rgba(0, 242, 254, 0.5)',
     description: 'Engineered robust data mining pipelines using Python, Selenium, and Node.js. Architected scalable REST microservices and managed Dockerized CI/CD deployments.',
@@ -29,7 +29,7 @@ const milestones = [
     year: '2024+',
     role: 'Senior Product Developer & Consultant',
     company: 'Independent & Strategic Projects',
-    tag: 'PRODUCTION // FULL_SCALE_SOLUTIONS',
+    tag: 'PRODUCTION // FULL-SCALE DELIVERY',
     color: '#ff007f',
     glowColor: 'rgba(255, 0, 127, 0.5)',
     description: 'Partnering with startups and ambitious companies to design and ship high-velocity MVPs, bespoke AI dashboard portals, and enterprise-grade data automation solutions.',
@@ -62,14 +62,14 @@ export default function Milestones() {
         {/* Header */}
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h5>// CHRONOLOGICAL_LOG</h5>
+          <h5>Career Timeline</h5>
           <h2>Milestones &amp; Evolution</h2>
-          <p>A continuous progression of technical mastery, scalable architectures, and impactful software delivery.</p>
+          <p>A steady progression of technical leadership, resilient architectures, and shipped production software.</p>
         </motion.div>
 
         {/* Laser Circuit Timeline */}
@@ -84,7 +84,7 @@ export default function Milestones() {
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, amount: 0.08 }}
           >
             {milestones.map((m, i) => (
               <motion.div

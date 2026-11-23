@@ -2,6 +2,12 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './Testimonials.css';
 
+const StarIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" />
+  </svg>
+);
+
 const testimonialsData = [
   {
     id: 1,
@@ -18,10 +24,10 @@ const testimonialsData = [
     id: 2,
     name: 'Dr. Sarah Youssef',
     role: 'Operations Director',
-    company: 'Medicine Hub Store',
+    company: 'The VitaHub',
     avatar: 'SY',
     rating: 5,
-    project: 'Vitamins & Medicine Hub',
+    project: 'The VitaHub',
     review: 'The AI-powered dashboard and inventory automation transformed our daily operations. Mina delivered clean code, respected all deadlines, and built an intuitive interface our entire team loves.',
     date: 'January 2026',
   },
@@ -91,7 +97,7 @@ export default function Testimonials() {
               <div className="testimonial-card-top">
                 <div className="testimonial-stars">
                   {[...Array(item.rating)].map((_, i) => (
-                    <span key={i} className="star-icon">★</span>
+                    <span key={i} className="star-icon"><StarIcon /></span>
                   ))}
                 </div>
                 <span className="testimonial-project-chip">{item.project}</span>

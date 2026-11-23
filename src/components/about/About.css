@@ -22,9 +22,7 @@
 
 /* Base Bento Tile */
 .bento-tile {
-  background: var(--bg-card);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  background: linear-gradient(165deg, rgba(16, 22, 50, 0.9) 0%, rgba(10, 14, 34, 0.94) 100%);
   border: 1px solid var(--border);
   border-radius: 1.75rem;
   padding: 2.2rem;
@@ -86,12 +84,11 @@
 
 .bento-glow-blob {
   position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 70%);
-  filter: blur(40px);
+  top: -60px;
+  right: -60px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -214,11 +211,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1.1rem;
-  background: rgba(8, 12, 30, 0.85);
+  background: rgba(8, 12, 30, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 9999px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   font-size: 0.8rem;
   font-weight: 600;
   color: #ffffff;
@@ -350,5 +345,22 @@
   }
   .metrics-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-section {
+    padding: 3.5rem 0;
+  }
+  .bento-tile {
+    padding: 1.5rem 1.35rem;
+    border-radius: 1.35rem;
+  }
+  .bento-title {
+    font-size: 1.35rem;
+  }
+  .photo-card-frame {
+    min-height: 290px;
+    aspect-ratio: 4 / 4.2;
   }
 }

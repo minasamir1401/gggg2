@@ -9,15 +9,15 @@ const services = [
     num: '01',
     icon: <FaCode />,
     title: 'Frontend & Web Apps',
-    badge: 'INTERACTIVE_UI',
+    badge: 'FRONTEND & UI',
     color: '#8b5cf6',
     accentClass: 'violet',
     description:
-      'Crafting high-velocity, immersive web experiences with Next.js, React, and buttery-smooth micro-animations.',
+      'Crafting responsive, accessible web applications with Next.js, React, and fluid motion design.',
     features: [
       'Reactive Next.js & Modern React SPA',
-      'Ultra-Smooth 60FPS Framer Motion UI',
-      'Mobile-First & Pixel-Perfect Design',
+      'Smooth 60FPS UI & Micro-Interactions',
+      'Mobile-First & Responsive Architecture',
       'Core Web Vitals & Technical SEO Tuned'
     ]
   },
@@ -25,11 +25,11 @@ const services = [
     num: '02',
     icon: <FaServer />,
     title: 'Backend & REST APIs',
-    badge: 'DISTRIBUTED_CORE',
+    badge: 'APIs & SYSTEMS',
     color: '#06b6d4',
     accentClass: 'cyan',
     description:
-      'Designing robust, distributed server architectures and lightning-fast APIs using Node.js, Python, and cloud services.',
+      'Designing dependable server architectures and fast APIs using Node.js, Python, and cloud databases.',
     features: [
       'High-Throughput Node.js & Express APIs',
       'Clean Python Backend Engines',
@@ -41,16 +41,16 @@ const services = [
     num: '03',
     icon: <FaRobot />,
     title: 'Web Scraping & Automation',
-    badge: 'AUTONOMOUS_DATA',
+    badge: 'DATA AUTOMATION',
     color: '#ec4899',
     accentClass: 'pink',
     description:
-      'Building sophisticated headless scraping bots and automated pipelines that extract, transform, and deliver clean data.',
+      'Building resilient browser automation and data pipelines that extract, structure, and deliver live data.',
     features: [
       'Headless Selenium & Puppeteer Automation',
       'Anti-Detection & Proxy Orchestration',
       'Automated Data Extraction & Cleansing',
-      'Scheduled Bot Workers & Alert Systems'
+      'Scheduled Workers & Alert Systems'
     ]
   },
 ];
@@ -84,10 +84,10 @@ function ServiceCard({ service, index }) {
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 35 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.65, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.55, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
     >
       {/* Watermark Numeral */}
       <span className="service-watermark" aria-hidden="true">
@@ -123,7 +123,7 @@ function ServiceCard({ service, index }) {
       {/* Action Footnote */}
       <div className="service-pod-footer" style={{ transform: 'translateZ(30px)' }}>
         <a href="#contact" className="service-action-link">
-          <span>Inquire regarding this capability</span>
+          <span>Discuss a project</span>
           <HiArrowNarrowRight className="link-arrow" />
         </a>
       </div>
@@ -139,14 +139,14 @@ export default function Services() {
         {/* Section Header */}
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h5>// SPECIALIZED_SERVICES</h5>
-          <h2>Engineering Solutions</h2>
-          <p>Comprehensive technical services from end-to-end software delivery to targeted automation engines.</p>
+          <h5>Services</h5>
+          <h2>Engineering Capabilities</h2>
+          <p>End-to-end software development from refined frontend products to resilient backend &amp; data automation systems.</p>
         </motion.div>
 
         {/* 3D Services Pods Grid */}

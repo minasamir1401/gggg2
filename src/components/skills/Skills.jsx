@@ -13,7 +13,7 @@ const skillCategories = [
   {
     id: 'frontend',
     title: 'Frontend Engineering',
-    tag: 'SYSTEM_01 // UI_CORE',
+    tag: 'UI & CLIENT ARCHITECTURE',
     icon: <FiCpu />,
     color: '#8b5cf6',
     accentColor: 'rgba(139, 92, 246, 0.4)',
@@ -28,7 +28,7 @@ const skillCategories = [
   {
     id: 'backend',
     title: 'Backend & APIs',
-    tag: 'SYSTEM_02 // SERVER_LAYER',
+    tag: 'SERVICES & AUTOMATION',
     icon: <FiTerminal />,
     color: '#06b6d4',
     accentColor: 'rgba(6, 182, 212, 0.4)',
@@ -42,7 +42,7 @@ const skillCategories = [
   {
     id: 'database',
     title: 'Data & Storage',
-    tag: 'SYSTEM_03 // PERSISTENCE',
+    tag: 'DATABASES & CACHING',
     icon: <FiDatabase />,
     color: '#10b981',
     accentColor: 'rgba(16, 185, 129, 0.4)',
@@ -55,7 +55,7 @@ const skillCategories = [
   {
     id: 'devops',
     title: 'DevOps & Tooling',
-    tag: 'SYSTEM_04 // INFRA_OPS',
+    tag: 'CLOUD & DEPLOYMENT',
     icon: <FiCloud />,
     color: '#f59e0b',
     accentColor: 'rgba(245, 158, 11, 0.4)',
@@ -93,14 +93,14 @@ export default function Skills() {
         {/* Header */}
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h5>// TECHNICAL_ARSENAL</h5>
-          <h2>Engineered Capabilities</h2>
-          <p>Battle-tested technologies and specialized toolsets honed to build high-scale, ultra-fast solutions.</p>
+          <h5>Technical Stack</h5>
+          <h2>Core Technologies &amp; Architecture</h2>
+          <p>Production-proven technologies and toolsets refined across full-stack platforms and automation systems.</p>
         </motion.div>
 
         {/* Skills Modules Grid */}
@@ -109,7 +109,7 @@ export default function Skills() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 0.08 }}
         >
           {skillCategories.map((category) => (
             <motion.div
@@ -131,8 +131,8 @@ export default function Skills() {
                   </div>
                 </div>
                 <div className="panel-status-indicator">
-                  <span className="status-light" style={{ backgroundColor: category.color, boxShadow: `0 0 10px ${category.color}` }} />
-                  <span className="status-label">ACTIVE</span>
+                  <span className="status-light" style={{ backgroundColor: category.color, boxShadow: `0 0 8px ${category.color}` }} />
+                  <span className="status-label">PRODUCTION</span>
                 </div>
               </div>
 

@@ -22,9 +22,7 @@
 
 /* Base Service Pod */
 .service-pod {
-  background: var(--bg-card);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  background: linear-gradient(165deg, rgba(16, 22, 50, 0.9) 0%, rgba(10, 14, 34, 0.94) 100%);
   border: 1px solid var(--border);
   border-radius: 1.75rem;
   padding: 2.4rem 2rem;
@@ -33,7 +31,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 480px;
+  min-height: 460px;
   transform-style: preserve-3d;
   transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
@@ -193,5 +191,15 @@
   }
   .service-pod {
     min-height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-section {
+    padding: 3.5rem 0;
+  }
+  .service-pod {
+    padding: 1.6rem 1.35rem;
+    border-radius: 1.35rem;
   }
 }

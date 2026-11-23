@@ -82,28 +82,28 @@ export default function Home() {
                     <span className="beacon-ping" />
                     <span className="beacon-dot" />
                   </span>
-                  <span className="status-text">Available for High-Impact Projects</span>
+                  <span className="status-text">Available for Select Projects &amp; Advisory</span>
                   <HiOutlineSparkles className="status-sparkle" />
                 </div>
               </motion.div>
 
               {/* Main Headline */}
               <motion.div className="home-heading-group" variants={itemVariants}>
-                <span className="home-greeting">Greetings, I am</span>
+                <span className="home-greeting">Hello, I'm</span>
                 <h1 className="home-name">
                   Mina <span className="home-name-gradient">Samir</span>
                 </h1>
                 <div className="home-role-tag">
-                  <span className="role-prefix">&gt;</span> Full Stack Engineer &amp; Automation Architect
+                  <span className="role-prefix">&gt;</span>{' '}
+                  Full-Stack Software Architect &amp; Automation Engineer
                   <span className="role-cursor">_</span>
                 </div>
               </motion.div>
 
               {/* Bio Description */}
               <motion.p className="home-desc" variants={itemVariants}>
-                I engineer resilient digital architectures and mission-critical web applications.
-                Specializing in ultra-fast React interfaces, high-throughput microservices, and
-                advanced automated scraping pipelines that convert data into commercial advantage.
+                I architect resilient web platforms, high-throughput backend systems, and
+                production data automation pipelines engineered for speed, reliability, and scale.
               </motion.p>
 
               {/* Action Buttons */}
@@ -115,14 +115,14 @@ export default function Home() {
                   id="download-cv-btn"
                 >
                   <HiOutlineDownload className="btn-icon" />
-                  <span>Download Resume</span>
+                  <span>Download CV</span>
                 </a>
                 <a
                   className="btn-secondary home-btn-talk"
                   href="#contact"
                   id="lets-talk-btn"
                 >
-                  <span>Initiate Contact</span>
+                  <span>Start a Project</span>
                   <HiArrowNarrowRight className="btn-icon" />
                 </a>
               </motion.div>
@@ -190,7 +190,7 @@ export default function Home() {
                     <span className="holo-dot red" />
                     <span className="holo-dot yellow" />
                     <span className="holo-dot green" />
-                    <span className="holo-status">DEVELOPER_ID: // MINA_SAMIR</span>
+                    <span className="holo-status">MINA SAMIR // ARCHITECT</span>
                   </div>
 
                   {/* Photo Frame with Specular Glare */}

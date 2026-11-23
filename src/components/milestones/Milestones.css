@@ -102,15 +102,13 @@
 
 /* ── Laser Milestone Card ── */
 .milestone-laser-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  background: linear-gradient(165deg, rgba(16, 22, 50, 0.9) 0%, rgba(10, 14, 34, 0.94) 100%);
   border: 1px solid var(--border);
   border-radius: 1.5rem;
   padding: 2rem;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
   transition: var(--transition-smooth);
 }
 
@@ -210,25 +208,32 @@
 /* Responsive */
 @media (max-width: 900px) {
   .timeline-laser-rail {
-    left: 20px;
+    left: 16px;
   }
   .timeline-card-node {
-    width: calc(100% - 60px);
-    margin-left: 60px !important;
+    width: calc(100% - 46px);
+    margin-left: 46px !important;
     align-self: flex-start !important;
   }
   .timeline-card-node:nth-child(odd) .timeline-laser-beacon,
   .timeline-card-node:nth-child(even) .timeline-laser-beacon {
-    left: -58px;
+    left: -46px;
     right: auto;
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
   }
 }
 
 @media (max-width: 600px) {
+  .milestones-section {
+    padding: 3.5rem 0;
+  }
   .milestone-laser-card {
-    padding: 1.4rem;
+    padding: 1.3rem 1.15rem;
+    border-radius: 1.25rem;
   }
   .milestone-role-title {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
   }
 }
